@@ -41,8 +41,8 @@ def post(url, what, body):
 
 
 def following(url, text):
-    """The 200 most likely next tokens after a text, as {token: probability}."""
-    a = post(url, "/completion", dict(prompt=text, n_predict=1, n_probs=200, temperature=1, top_k=0, top_p=1, min_p=0, repeat_penalty=1, cache_prompt=True, seed=1))["completion_probabilities"][0]
+    """The 200 most likely next tokens after a text, as {token: probability}. ignore_eos only keeps the server from answering with nothing when the model wants to stop; the probabilities are the model's own, before that."""
+    a = post(url, "/completion", dict(prompt=text, n_predict=1, n_probs=200, temperature=1, top_k=0, top_p=1, min_p=0, repeat_penalty=1, cache_prompt=True, seed=1, ignore_eos=True))["completion_probabilities"][0]
     out = {}
     for t in a["top_logprobs"]:
         out[t["token"]] = out.get(t["token"], 0) + math.exp(t["logprob"])
