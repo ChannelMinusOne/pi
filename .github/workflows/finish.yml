@@ -1,0 +1,40 @@
+# Mistral Small 3.2 begins with 4 8, like Grok did, and finishes the answer itself. See finish.py.
+name: finish
+on:
+  workflow_dispatch:
+    inputs:
+      model: { description: "file name from models.json", default: "mistral-small-3.2-24b-q4" }
+      parts: { description: "which machines, as a list", default: "[0,1,2,3,4,5]" }
+      each: { description: "answers per machine", default: "200" }
+permissions:
+  contents: read
+jobs:
+  finish:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJson(inputs.parts) }}
+    name: part ${{ matrix.part }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - env: { MODEL: "${{ inputs.model }}" }
+        run: |
+          URL=$(jq -r --arg m "$MODEL" '.[] | select(.file == $m) | .url' models.json)
+          SUM=$(jq -r --arg m "$MODEL" '.[] | select(.file == $m) | .sum' models.json)
+          curl -sSfL --retry 5 -o llama.tar.gz "https://github.com/ggml-org/llama.cpp/releases/download/b13718/llama-b13718-bin-ubuntu-arm64.tar.gz"
+          echo "1c5379eb3ff660da4472248c08b17ea96bba4b433c4350ce69fe2aa017d7891b  llama.tar.gz" | sha256sum -c
+          mkdir llama && tar xzf llama.tar.gz -C llama --strip-components=1
+          curl -sSfL --retry 5 -o model.gguf "$URL"
+          echo "$SUM  model.gguf" | sha256sum -c
+      - env: { LLAMA_ARG_CACHE_RAM: "0", LLAMA_ARG_REPACK: "false", MODEL: "${{ inputs.model }}", PART: "${{ matrix.part }}", EACH: "${{ inputs.each }}" }
+        run: |
+          S=$(find llama -name llama-server | head -1)
+          LD_LIBRARY_PATH=$(dirname "$S") "$S" -m model.gguf --jinja -np 4 -c 4096 -t 4 --port 8080 > server.log 2>&1 &
+          for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health > /dev/null && break; sleep 2; done
+          python3 finish.py http://127.0.0.1:8080 "out/$MODEL-$PART.csv" $((PART * EACH + 1)) $((PART * EACH + EACH)) || (tail -40 server.log; exit 1)
+          python3 finish.py show "out/$MODEL-$PART.csv"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "finish-${{ matrix.part }}", path: out/ }
