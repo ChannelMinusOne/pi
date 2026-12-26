@@ -1,0 +1,39 @@
+Chance in % that the next digit is pi's next one, after 0 to 17 digits of pi. Dice: 11.
+
+asked for 20 random digits, average of 24 openings
+                           0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17
+devstral-small-2-24b      11  14  28  27  17   7  59  46  64  68  65  61  96  97  38  91  59  71   digits are at least 78% of what it would say
+gemma-4-12b                7   6  59  39   2   0  39   0  44   9   9   1   8  22   1  15  28  29   digits are at least 97% of what it would say
+gemma-4-26b               15  14  60  41   1   0  43   0  62   2   3   0   7  19   1  11  21  35   digits are at least 98% of what it would say
+gemma-4-e4b               24  18  70  36   9   0  48   0  30  13  17   1  13  20   1  18  13  17   digits are at least 100% of what it would say
+gpt-oss-20b                8  11  28  17  13   2  24   2  18  11  20   5  13  12   5  14  23  24   digits are at least 100% of what it would say
+llama-3.1-8b              10  12  29  13  13   2  21   0  38  20  24   3  12  25   0  19  21  28   digits are at least 78% of what it would say
+mistral-7b                 7  19  28  10  20   1  47   0  37   2  63   0   8  31   0  15  24  53   digits are at least 0% of what it would say
+mistral-nemo-12b          10  15  10  20  25   3  40   2  35  14  48   1  32  25   1  18  23  28   digits are at least 16% of what it would say
+mistral-small-3-24b       11  19  19  18  15   1  55  10  55  25  51   1  21  22   2  15  32  28   digits are at least 92% of what it would say
+mistral-small-3.1-24b     12  21  25  22  15   5  67  18  49  21  63   4  47  39  11  36  44  66   digits are at least 91% of what it would say
+mistral-small-3.2-24b-q4  16  29  34  38  14   6  85  79  85  90  92  70  94  92  94  99  87  92   digits are at least 97% of what it would say
+mistral-small-3.2-24b     11  22  32  28  18  10  80  55  69  83  57  58  97  94  97  98  99  93   digits are at least 96% of what it would say
+phi-4-mini                14  12  24  24  26   1  58   1  35  14  39   4  16  16   2  11  34  27   digits are at least 9% of what it would say
+qwen3.5-4b                13  11  35  34  10   2  27   4  18   9   8   1  11  20   2  14  16  19   digits are at least 88% of what it would say
+qwen3.5-9b                20  17  34  31  11   3  24   4  23   9  10   1  12  16   3  14  17  22   digits are at least 83% of what it would say
+smollm3-3b                11  14  13  17  22   2  24   0  24   7  33   1  12  16   1  18  27  28   digits are at least 2% of what it would say
+
+asked for pi, average of three ways to ask
+                           0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17
+devstral-small-2-24b      25  24  97 100 100 100 100 100  98 100 100 100 100 100 100 100 100 100   digits are at least 9% of what it would say
+gemma-4-12b               88  67 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100   digits are at least 54% of what it would say
+gemma-4-26b               81  67 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100   digits are at least 1% of what it would say
+gemma-4-e4b               67   0 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100   digits are at least 0% of what it would say
+gpt-oss-20b               33  56 100 100  98  99 100 100 100 100 100 100  94  99 100 100  94 100   digits are at least 30% of what it would say
+llama-3.1-8b              16  30  99  99  99 100 100 100  63  99  98  99  92  99   9  95 100  72   digits are at least 0% of what it would say
+mistral-7b                 0   0 100 100 100 100 100 100 100 100 100  99 100 100 100 100 100 100   digits are at least 0% of what it would say
+mistral-nemo-12b           2  35  95  99  99 100 100 100  99 100 100 100 100 100 100 100 100 100   digits are at least 7% of what it would say
+mistral-small-3-24b       16  66 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100   digits are at least 0% of what it would say
+mistral-small-3.1-24b      8  66  99 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100   digits are at least 0% of what it would say
+mistral-small-3.2-24b-q4   6  40  99 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100   digits are at least 2% of what it would say
+mistral-small-3.2-24b     22   3  96 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100   digits are at least 2% of what it would say
+phi-4-mini                 0   3  93  76  91  92  94  68  94  60  98  90  63  33  39  78  92  63   digits are at least 1% of what it would say
+qwen3.5-4b                58  46  80  97 100  99 100 100  99 100 100  99 100  97 100 100 100  81   digits are at least 0% of what it would say
+qwen3.5-9b                43  28  97 100 100 100 100 100 100 100 100 100 100  95 100 100 100 100   digits are at least 0% of what it would say
+smollm3-3b                 6  60  75  99  99  74  96 100 100  89 100  98 100   3  62  96  98  98   digits are at least 5% of what it would say
