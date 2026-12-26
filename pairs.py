@@ -88,6 +88,9 @@ def measure():
     for i in range(1, len(FOR_PI) + 1):
         for n in range(len(PI)):
             look(f"pi {i}", "", n)
+    for i, d in enumerate("48"):  # and how likely the model begins like Grok did
+        p, whole = digit(url, starts["random"] + "4"[:i], not i)
+        rows.append(dict(asked="beginning", before="4"[:i], written=0, next=d, chance=round(p[d], 5), whole=round(whole, 4), **{"p" + k: round(v, 5) for k, v in p.items()}))
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, rows[0], lineterminator="\n")
