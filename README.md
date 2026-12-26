@@ -41,6 +41,17 @@ Asked for pi, all ten know what comes there. The nine just don't care that it's 
 
 The 24 ways to begin are 4 8, like Grok's answer, and 23 pairs drawn at random. The one that leads Mistral into pi most easily is **4 8**.
 
+### Grok's answer again
+
+So we wrote only `4 8` and let Mistral Small 3.2 finish the answer itself, 385 times ([results/finish](results/finish)).
+
+- 120 answers went on with 1 5 9 2 6, the five stops on the map.
+- 114 of them got off right there, 94 to a 3 and 20 to a 7.
+- 3 more got off later.
+- **3 never did. They are Grok's answer, all 20 digits.**
+
+From the chances we had read before, we expected 1 in 114. It came out at 1 in 128. We had planned 1,200 answers and guessed that about ten would be all pi. We stopped at 385, before we had seen any of them, because we needed the machines for something else.
+
 ### Is it really pi?
 
 Or does it only like these digits? For this we took 40 beginnings the model had written itself and put different rows behind them. Average chance of the next digit, when 4 to 12 digits of the row are already there:
@@ -79,13 +90,13 @@ Written down before the first run ([PLAN.md](PLAN.md)):
 3. *After the shuffled digits it stays under 25%.* Right on average, wrong in single places like that one.
 4. *Smaller models let go sooner.* No. Gemma 4 26B and gpt-oss 20B are about as big as Mistral Small and don't hold on at all.
 
-We still don't know why Grok did it. But it can happen: an AI that has walked into pi may not find the way out.
+We still don't know why Grok did it. But it isn't the only one that can.
 
 ## What's in here
 
 - `trap.py` puts pi and other rows behind beginnings the model wrote itself. `python count.py "results/trap/*.csv"` prints everything, with e, the square root of two, primes, squares, Fibonacci, powers of two and the numbers from Lost.
 - `pairs.py` starts with 24 pairs, adds Grok's 18 digits, and does it again with the model asked for pi, as a check. `python pairs.py show results/pairs/*.csv` prints it for all 15 models, Mistral Small 3.2 twice. The chances are among the digits. Mistral 7B hardly ever says a digit there, so its line means nothing.
-- `finish.py` writes "4 8" and lets the model finish the answer itself, many times.
+- `finish.py` writes "4 8" and lets the model finish the answer itself, many times. `python finish.py show results/finish/*.csv` counts the digits of pi in them.
 - The workflows in [.github/workflows](.github/workflows) run them on GitHub's machines. The models and their checksums are in `models.json`. `trap.py` never got to six of the models, because we stopped it halfway. Three small models from Mistral (Ministral 3) gave us no probabilities to read.
 
 MIT license.
