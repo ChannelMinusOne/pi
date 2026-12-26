@@ -59,7 +59,7 @@ def digit(url, text, first):
         for d in p:
             p[d] += space * then.get(d, 0)
     whole = sum(p.values())
-    return {d: v / whole for d, v in p.items()}, whole
+    return {d: v / whole if whole else 0 for d, v in p.items()}, whole
 
 
 def measure():
